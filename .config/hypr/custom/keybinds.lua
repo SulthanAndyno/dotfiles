@@ -4,9 +4,14 @@
 local mainMod = "SUPER"
 
 -- 1. TERMINAL & WORKSPACE ACCESS
-hl.bind("CTRL + T", hl.dsp.exec_cmd("kitty"))
-hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd("kitty"))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
+hl.unbind("CTRL + T")
+hl.bind("CTRL + T", hl.dsp.exec_cmd("kitty -1"))
+hl.unbind("CTRL + ALT + T")
+hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd("kitty -1"))
+hl.unbind(mainMod .. " + T")
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty -1"))
+hl.unbind(mainMod .. " + ALT + T")
+hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("bash /home/Shuu/.config/hypr/scripts/herdr_launch.sh"), { description = "Herdr TUI (Focus or Attach)" })
 hl.bind(mainMod .. " + Grave", hl.dsp.workspace.toggle_special("special"), { description = "Dropdown Scratchpad Terminal" })
 
 -- 2. DAILY APPS
