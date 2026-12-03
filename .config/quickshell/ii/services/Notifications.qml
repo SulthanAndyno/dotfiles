@@ -65,8 +65,12 @@ Singleton {
         running: true
         onTriggered: () => {
             const index = root.list.findIndex((notif) => notif.notificationId === notificationId);
-            const notifObject = root.list[index];
-            print("[Notifications] Notification timer triggered for ID: " + notificationId + ", transient: " + notifObject?.isTransient);
+            const notifObject = index !== -1 ? root.list[index] : null;
+            if (!notifObject) {
+                destroy();
+                return;
+            }
+            print("[Notifications] Notification timer triggered for ID: " + notificationId + ", transient: " + notifObject.isTransient);
             if (notifObject.isTransient) root.discardNotification(notificationId);
             else root.timeoutNotification(notificationId);
             destroy()
@@ -194,6 +198,11 @@ Singleton {
         const index = root.list.findIndex((notif) => notif.notificationId === id);
         const notifServerIndex = notifServer.trackedNotifications.values.findIndex((notif) => notif.id + root.idOffset === id);
         if (index !== -1) {
+            const removed = root.list[index];
+            if (removed?.timer) {
+                removed.timer.stop();
+                removed.timer.destroy();
+            }
             root.list.splice(index, 1);
             notifFileView.setText(stringifyList(root.list));
             triggerListChange()
@@ -205,6 +214,12 @@ Singleton {
     }
 
     function discardAllNotifications() {
+        for (const notif of root.list) {
+            if (notif?.timer) {
+                notif.timer.stop();
+                notif.timer.destroy();
+            }
+        }
         root.list = []
         triggerListChange()
         notifFileView.setText(stringifyList(root.list));
@@ -216,8 +231,10 @@ Singleton {
 
     function cancelTimeout(id) {
         const index = root.list.findIndex((notif) => notif.notificationId === id);
-        if (root.list[index] != null)
+        if (root.list[index]?.timer != null) {
             root.list[index].timer.stop();
+            root.list[index].timer.destroy();
+        }
     }
 
     function timeoutNotification(id) {
