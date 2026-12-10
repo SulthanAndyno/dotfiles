@@ -302,6 +302,13 @@ Singleton {
                         property real x: 1090
                         property real y: 260
                     }
+                    property JsonObject sysHealth: JsonObject {
+                        property bool enable: true
+                        property bool locked: false
+                        property string placementStrategy: "free" // "free", "leastBusy", "mostBusy"
+                        property real x: 1090
+                        property real y: 320
+                    }
                 }
                 property string wallpaperPath: ""
                 property string thumbnailPath: ""

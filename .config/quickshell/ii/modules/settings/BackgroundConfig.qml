@@ -1007,6 +1007,15 @@ ContentPage {
         }
     }
 
+    ContentSection {
+        icon: "monitor_heart"
+        title: Translation.tr("Widget: Arch Health")
+
+        WidgetPlacementRow {
+            widgetConfig: Config.options.background.widgets.sysHealth
+        }
+    }
+
     component WidgetPlacementRow: ColumnLayout {
         id: placementRow
         required property var widgetConfig

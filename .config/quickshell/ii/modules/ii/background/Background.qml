@@ -26,6 +26,7 @@ import qs.modules.ii.background.widgets.calendar
 import qs.modules.ii.background.widgets.gitpulse
 import qs.modules.ii.background.widgets.docker
 import qs.modules.ii.background.widgets.githubstreak
+import qs.modules.ii.background.widgets.syshealth
 
 Variants {
     id: root
@@ -381,6 +382,18 @@ Variants {
                 FadeLoader {
                     shown: Config.options.background.widgets.githubStreak.enable
                     sourceComponent: GitHubStreakWidget {
+                        screenWidth: bgRoot.screen.width
+                        screenHeight: bgRoot.screen.height
+                        scaledScreenWidth: bgRoot.screen.width
+                        scaledScreenHeight: bgRoot.screen.height
+                        wallpaperScale: 1
+                        backgroundVisible: bgRoot.visible
+                    }
+                }
+
+                FadeLoader {
+                    shown: Config.options.background.widgets.sysHealth.enable
+                    sourceComponent: SystemHealthWidget {
                         screenWidth: bgRoot.screen.width
                         screenHeight: bgRoot.screen.height
                         scaledScreenWidth: bgRoot.screen.width
