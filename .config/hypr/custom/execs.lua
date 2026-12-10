@@ -2,6 +2,6 @@
 -- CUSTOM AUTOSTART SERVICES
 -- ==========================================================
 hl.on("hyprland.start", function ()
-    -- Bluetooth Pairing & Audio Agent
-    hl.exec_cmd("blueman-applet")
+    -- Quickshell ii & Super+Shift+B handle Bluetooth natively (~127 MB saved).
+    -- Launch `blueman-manager` on demand when needed.
 end)

@@ -10,9 +10,17 @@ hl.monitor({
     scale    = 1,
 })
 
--- Crisp 2px window border to showcase the dynamic Matugen gradient
+-- Crisp 2px border, lighter 2-pass blur, and fullscreen-only VRR
 hl.config({
     general = {
         border_size = 2,
+    },
+    decoration = {
+        blur = {
+            passes = 2,
+        },
+    },
+    misc = {
+        vrr = 2,
     },
 })
