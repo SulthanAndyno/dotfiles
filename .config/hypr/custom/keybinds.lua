@@ -12,6 +12,8 @@ hl.unbind(mainMod .. " + T")
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty -1"))
 hl.unbind(mainMod .. " + ALT + T")
 hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("bash /home/Shuu/.config/hypr/scripts/herdr_launch.sh"), { description = "Herdr TUI (Focus or Attach)" })
+hl.unbind(mainMod .. " + ALT + P")
+hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd("bash -c 'out=$(/home/Shuu/.local/bin/herdr-park sleep-others 2>&1); notify-send -u low -t 2500 -i system-suspend-symbolic -a \"Herdr\" \"Park Idle agy Tabs\" \"$out\"'"), { description = "Herdr: Park Idle agy Tabs" })
 hl.bind(mainMod .. " + Grave", hl.dsp.workspace.toggle_special("special"), { description = "Dropdown Scratchpad Terminal" })
 
 -- 2. DAILY APPS
