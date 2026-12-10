@@ -42,6 +42,14 @@ ContentPage {
                 }
             }
         }
+        ConfigSwitch {
+            buttonIcon: "widgets"
+            text: Translation.tr("Move widgets with parallax")
+            checked: (Config.options.background.parallax.widgetsFactor ?? 0) > 0
+            onCheckedChanged: {
+                Config.options.background.parallax.widgetsFactor = checked ? 1.2 : 0;
+            }
+        }
         ConfigSpinBox {
             icon: "loupe"
             text: Translation.tr("Preferred wallpaper zoom (%)")
