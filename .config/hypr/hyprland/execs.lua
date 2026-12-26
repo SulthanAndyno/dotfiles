@@ -10,8 +10,8 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
 
-    -- Quickshell (end-4 Desktop Shell: Dynamic Island, Top Bar, Widgets)
-    hl.exec_cmd("qs -c ii")
+    -- Quickshell (end-4 Desktop Shell: Dynamic Island, Top Bar, Widgets) with crash-respawn watchdog
+    hl.exec_cmd("bash $HOME/.config/hypr/scripts/qs_watchdog.sh")
 
     -- Auto Power & Refresh Rate Manager (144Hz on Charger / 60Hz on Battery)
     hl.exec_cmd("bash $HOME/.config/hypr/scripts/power_profile_auto.sh")
