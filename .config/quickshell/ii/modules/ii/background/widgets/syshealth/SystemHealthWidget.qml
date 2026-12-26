@@ -29,6 +29,14 @@ AbstractBackgroundWidget {
     property real rootAvailGb: 0
     property real rootTotalGb: 89.0
     property int rootPct: 0
+    property real wsUsedGb: 0
+    property real wsAvailGb: 0
+    property real wsTotalGb: 0
+    property int wsPct: 0
+    property real dataUsedGb: 0
+    property real dataAvailGb: 0
+    property real dataTotalGb: 0
+    property int dataPct: 0
     property int cpuTemp: 0
     property string gpuPower: "unknown"
     property string powerProfile: "balanced"
@@ -97,6 +105,14 @@ AbstractBackgroundWidget {
                     root.rootAvailGb = d.rootAvailGb ?? 0;
                     root.rootTotalGb = d.rootTotalGb ?? 89.0;
                     root.rootPct = d.rootPct ?? 0;
+                    root.wsUsedGb = d.wsUsedGb ?? 0;
+                    root.wsAvailGb = d.wsAvailGb ?? 0;
+                    root.wsTotalGb = d.wsTotalGb ?? 0;
+                    root.wsPct = d.wsPct ?? 0;
+                    root.dataUsedGb = d.dataUsedGb ?? 0;
+                    root.dataAvailGb = d.dataAvailGb ?? 0;
+                    root.dataTotalGb = d.dataTotalGb ?? 0;
+                    root.dataPct = d.dataPct ?? 0;
                     root.cpuTemp = d.cpuTemp ?? 0;
                     root.gpuPower = d.gpuPower ?? "unknown";
                     root.powerProfile = d.powerProfile ?? "balanced";
@@ -200,6 +216,24 @@ AbstractBackgroundWidget {
                 label: "Root /"
                 valueText: `${root.rootAvailGb.toFixed(1)} GB free (${root.rootPct}%)`
                 pct: root.rootPct
+                warnThreshold: 85
+            }
+
+            // Workspace Partition Meter
+            MeterRow {
+                Layout.fillWidth: true
+                label: "Workspace"
+                valueText: `${root.wsAvailGb.toFixed(1)} GB free (${root.wsPct}%)`
+                pct: root.wsPct
+                warnThreshold: 85
+            }
+
+            // Data Partition Meter
+            MeterRow {
+                Layout.fillWidth: true
+                label: "Data"
+                valueText: `${root.dataAvailGb.toFixed(1)} GB free (${root.dataPct}%)`
+                pct: root.dataPct
                 warnThreshold: 85
             }
 
