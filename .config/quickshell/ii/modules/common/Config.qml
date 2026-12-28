@@ -302,6 +302,16 @@ Singleton {
                         property real x: 1090
                         property real y: 260
                     }
+                    property JsonObject gitlabStreak: JsonObject {
+                        property bool enable: true
+                        property bool locked: false
+                        property string username: "SulthanAndyno"
+                        property int weeksShown: 20
+                        property bool useGitlabOrange: true
+                        property string placementStrategy: "free" // "free", "leastBusy", "mostBusy"
+                        property real x: 1090
+                        property real y: 510
+                    }
                     property JsonObject sysHealth: JsonObject {
                         property bool enable: true
                         property bool locked: false
