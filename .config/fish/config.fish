@@ -82,7 +82,34 @@ alias killport="bash $HOME/.config/hypr/scripts/port_manager.sh --kill"
 
 # On-demand NVIDIA RTX 3050 offload (while keeping desktop on AMD iGPU for battery life)
 function rtx --description "Run app or command on NVIDIA RTX 3050"
-    env __NV_PRIME_RENDER_OFFLOAD=1 __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json LIBVA_DRIVER_NAME=nvidia $argv
+    env __NV_PRIME_RENDER_OFFLOAD=1 __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0 __GLX_VENDOR_LIBRARY_NAME=nvidia __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json __VK_LAYER_NV_optimus=NVIDIA_only VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json LIBVA_DRIVER_NAME=nvidia $argv
+end
+
+# Quick HDMI TV/Projector helper (safe modes when a TV rejects preferred EDID)
+function hdmi --description "Manage HDMI-A-1 output (auto|safe|720|mirror|off|status)"
+    set -l mode $argv[1]
+    if test -z "$mode"
+        set mode safe
+    end
+    switch $mode
+        case auto extend
+            hyprctl keyword monitor "HDMI-A-1,preferred,auto,1,bitdepth,8,vrr,0"
+        case safe 1080
+            hyprctl keyword monitor "HDMI-A-1,1920x1080@60,auto,1,bitdepth,8,vrr,0"
+        case 720
+            hyprctl keyword monitor "HDMI-A-1,1280x720@60,auto,1,bitdepth,8,vrr,0"
+        case mirror
+            hyprctl keyword monitor "HDMI-A-1,1920x1080@60,auto,1,mirror,eDP-1,bitdepth,8,vrr,0"
+        case off disable
+            hyprctl keyword monitor "HDMI-A-1,disable"
+        case status
+            for p in /sys/class/drm/card*-HDMI* /sys/class/drm/card*-DP-9
+                test -f "$p/status"; and echo "$p: "(cat "$p/status")
+            end
+            hyprctl monitors all
+        case '*'
+            echo "Usage: hdmi [safe|auto|720|mirror|off|status]"
+    end
 end
 
 # ----------------------------------------------------------

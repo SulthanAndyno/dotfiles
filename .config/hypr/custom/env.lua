@@ -3,16 +3,16 @@
 -- ==========================================================
 hl.env("qsConfig", "ii")
 
--- Keep desktop compositor/apps on AMD iGPU so RTX 3050 can sleep (D3cold).
+-- Keep AMD iGPU primary for desktop rendering while exposing NVIDIA dGPU as secondary
+-- so physical HDMI-A-1 / DP-9 ports wired to RTX 3050 work on external TVs/monitors.
 -- Use the `rtx <app>` Fish function for on-demand NVIDIA PRIME offload.
--- Resolve AMD DRM node dynamically (/dev/dri/cardN has no ':' unlike by-path, which Aquamarine splits on ':').
-local function find_amd_card()
+local function find_drm_card(vendor_hex)
     for i = 0, 3 do
         local f = io.open("/sys/class/drm/card" .. i .. "/device/vendor", "r")
         if f then
             local vendor = f:read("*l")
             f:close()
-            if vendor and vendor:match("0x1002") then
+            if vendor and vendor:match(vendor_hex) then
                 return "/dev/dri/card" .. i
             end
         end
@@ -20,8 +20,11 @@ local function find_amd_card()
     return nil
 end
 
-local amd_card = find_amd_card()
-if amd_card then
+local amd_card = find_drm_card("0x1002")
+local nv_card = find_drm_card("0x10de")
+if amd_card and nv_card then
+    hl.env("AQ_DRM_DEVICES", amd_card .. ":" .. nv_card)
+elseif amd_card then
     hl.env("AQ_DRM_DEVICES", amd_card)
 end
 hl.env("LIBVA_DRIVER_NAME", "radeonsi")
